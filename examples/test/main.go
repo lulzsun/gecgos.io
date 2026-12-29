@@ -14,7 +14,7 @@ func main() {
 
 	server := gecgosio.Gecgos(nil)
 
-	server.OnConnection(func(peer gecgosio.Peer) {
+	server.OnConnection(func(peer *gecgosio.Peer) {
 		fmt.Printf("Client %s has connected!\n", peer.Id)
 
 		// Example of sending and recieving from client(s)
@@ -27,7 +27,7 @@ func main() {
 		})
 	})
 
-	server.OnDisconnect(func(peer gecgosio.Peer) {
+	server.OnDisconnect(func(peer *gecgosio.Peer) {
 		fmt.Printf("Client %s has disconnected!\n", peer.Id)
 	})
 
